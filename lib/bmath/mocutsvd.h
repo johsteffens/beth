@@ -58,6 +58,14 @@
  */
 
 /**********************************************************************************************************************/
+
+//----------------------------------------------------------------------------------------------------------------------
+
+#include <stddef.h>
+
+//----------------------------------------------------------------------------------------------------------------------
+
+/**********************************************************************************************************************/
 /// Error and warning codes
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -152,7 +160,11 @@ static inline const char* mocut_err_text( int err_code )
 #endif
 
 #ifndef MOCUT_MEM_ALLOC
-    #define MOCUT_MEM_ALLOC( size ) aligned_alloc( MOCUT_MEM_ALIGN, size )
+    static inline void* mocut_aligned_alloc( size_t align, size_t size )
+    {
+        return aligned_alloc( align, size + ( ( ( size % align ) > 0 ) ? align - ( size % align ) : 0 ) );
+    }
+    #define MOCUT_MEM_ALLOC( size ) mocut_aligned_alloc( MOCUT_MEM_ALIGN, size )
 #endif
 
 #ifndef MOCUT_MEM_FREE
