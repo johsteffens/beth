@@ -56,7 +56,9 @@ c = add_two_numbers( 3, 5 );
 
 The presence of a redirected return requires the normal return of the generic functions to be either `void` or `er_t`.
 
-Indirection can be 1 or 2. If indirection is 1, then the item must be declared `mutable`.
+If the normal return type is `er_t`, btcl evaluates it as error condition. On error free execution, the value should be 0.
+
+Redirected indirection can be 1 or 2. If indirection is 1, then the item must be declared `mutable`.
 
 ### Test Implementation
 
