@@ -226,6 +226,8 @@ identifier bcore_tp_fold_s3;
 identifier bcore_tp_fold_s1;
 identifier bcore_tp_fold_s2;
 identifier bcore_tp_fold_s3;
+identifier bcore_tp_fold_f2;
+identifier bcore_tp_fold_f3;
 identifier bcore_tp_is_numeric;
 identifier bcore_tp_is_float;
 
