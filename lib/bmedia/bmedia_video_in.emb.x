@@ -41,7 +41,7 @@ func (:s) er_t ioctl( @*o, u3_t request, vd_t arg )
 
     if( result == -1 )
     {
-        = bcore_error_push_fa( errno, "Device: #<sc_t>\nError #<s2_t>: #<sc_t>\n", o.dev_name.sc, errno, strerror(errno) );
+        = bcore_error_push_fa( errno, "Device: #<sc_t>\nError #<s2_t>: #<sc_t>\n", o.device_name.sc, errno, strerror(errno) );
     }
 
     = 0;
@@ -103,21 +103,21 @@ func (:s) setup
 
     struct stat device_stat = { 0 };
 
-    if( stat( o.dev_name.sc, &device_stat ) == -1 )
+    if( stat( o.device_name.sc, &device_stat ) == -1 )
     {
-        = bcore_error_push_fa( TYPEOF_general_error, "Device #<sc_t> not found.\n#<s2_t>: #<sc_t>\n", o.dev_name.sc, errno, strerror(errno) );
+        = bcore_error_push_fa( TYPEOF_general_error, "Device #<sc_t> not found.\n#<s2_t>: #<sc_t>\n", o.device_name.sc, errno, strerror(errno) );
     }
 
     if( !S_ISCHR( device_stat.st_mode ) )
     {
-        = bcore_error_push_fa( TYPEOF_general_error, "Improper device: #<sc_t>.\n#<s2_t>: #<sc_t>\n", o.dev_name.sc, errno, strerror(errno) );
+        = bcore_error_push_fa( TYPEOF_general_error, "Improper device: #<sc_t>.\n#<s2_t>: #<sc_t>\n", o.device_name.sc, errno, strerror(errno) );
     }
 
-    o.handle_ = open( o.dev_name.sc, O_RDWR | O_NONBLOCK, 0 );
+    o.handle_ = open( o.device_name.sc, O_RDWR | O_NONBLOCK, 0 );
 
     if( o.handle_ == -1 )
     {
-        = bcore_error_push_fa( TYPEOF_general_error, "Failed opening #<sc_t>.\n#<s2_t>: #<sc_t>\n", o.dev_name.sc, errno, strerror(errno) );
+        = bcore_error_push_fa( TYPEOF_general_error, "Failed opening #<sc_t>.\n#<s2_t>: #<sc_t>\n", o.device_name.sc, errno, strerror(errno) );
     }
 
     struct v4l2_capability capability = { 0 };
@@ -129,12 +129,12 @@ func (:s) setup
 
     if( !(capability.capabilities & V4L2_CAP_VIDEO_CAPTURE) )
     {
-        = bcore_error_push_fa( TYPEOF_general_error, "#<sc_t> does not support video capture.\n", o.dev_name.sc );
+        = bcore_error_push_fa( TYPEOF_general_error, "#<sc_t> does not support video capture.\n", o.device_name.sc );
     }
 
     if( !(capability.capabilities & V4L2_CAP_STREAMING) )
     {
-        = bcore_error_push_fa( TYPEOF_general_error, "#<sc_t> does not support video streaming.\n", o.dev_name.sc );
+        = bcore_error_push_fa( TYPEOF_general_error, "#<sc_t> does not support video streaming.\n", o.device_name.sc );
     }
 
     struct v4l2_format format = { 0 };

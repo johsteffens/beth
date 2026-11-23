@@ -74,7 +74,7 @@ stamp :s
     /// =========== parameters ===========
 
     /// Set these parameters before calling 'setup'
-    st_s dev_name = "/dev/video0";
+    st_s device_name = "/dev/video0";
     sz_t requested_width  = 640;
     sz_t requested_height = 480;
     sz_t buffers = 4;
