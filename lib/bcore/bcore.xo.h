@@ -1,6 +1,6 @@
-//  Last update: 2026-05-14T13:42:22Z (UTC)
+//  Last update: 2026-12-13T14:18:46Z (UTC)
 /** This file was generated from xoila source code.
- *  Compiling Agent : XOICO (C) 2020 ... 2025 J.B.Steffens
+ *  Compiling Agent : XOICO (C) 2020 ... 2026 J.B.Steffens
  *  Note that any manual changes in this file can be erased or overwritten by XOICO.
  *
  *  Copyright and License of this File:
@@ -1592,6 +1592,7 @@
   static inline u3_t bcore_prsg_lcg_u2_00_s_state_u3( const bcore_prsg_lcg_u2_00_s* o ); \
   static inline bcore_prsg_lcg_u2_00_s* bcore_prsg_lcg_u2_00_s_set_state_u3( bcore_prsg_lcg_u2_00_s* o, u3_t seed ); \
   static inline bcore_prsg_lcg_u2_00_s* bcore_prsg_lcg_u2_00_s_gen( bcore_prsg_lcg_u2_00_s* o ); \
+  static inline bcore_prsg_lcg_u2_00_s* bcore_prsg_lcg_u2_00_s__( bcore_prsg_lcg_u2_00_s* o, u2_t state ); \
   static inline u3_t bcore_prsg_lcg_u2_00_s_gen_u3( bcore_prsg_lcg_u2_00_s* o ){return  bcore_prsg_lcg_u2_00_s_state_u3(bcore_prsg_lcg_u2_00_s_gen(o));} \
   static inline u3_t bcore_prsg_lcg_u2_00_s_gen_bits_u3( bcore_prsg_lcg_u2_00_s* o, sz_t bits ){return  bcore_prsg_lcg_u2_00_s_state_bits_u3(bcore_prsg_lcg_u2_00_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_lcg_u2_00_s_state_f3( const bcore_prsg_lcg_u2_00_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_lcg_u2_00_s_state_u3(o) - bcore_prsg_lcg_u2_00_s_min_u3(o) ) / ( bcore_prsg_lcg_u2_00_s_max_u3(o) - bcore_prsg_lcg_u2_00_s_min_u3(o) ) );} \
@@ -1601,7 +1602,8 @@
   static inline u3_t bcore_prsg_lcg_u2_00_s_min_u3( const bcore_prsg_lcg_u2_00_s* o ){return  0;} \
   static inline u3_t bcore_prsg_lcg_u2_00_s_state_u3( const bcore_prsg_lcg_u2_00_s* o ){return  o->state;} \
   static inline bcore_prsg_lcg_u2_00_s* bcore_prsg_lcg_u2_00_s_set_state_u3( bcore_prsg_lcg_u2_00_s* o, u3_t seed ){o->state = seed ^ ( seed >> 32 );return o;} \
-  static inline bcore_prsg_lcg_u2_00_s* bcore_prsg_lcg_u2_00_s_gen( bcore_prsg_lcg_u2_00_s* o ){o->state = bcore_lcg00_u2( o->state );return o;}
+  static inline bcore_prsg_lcg_u2_00_s* bcore_prsg_lcg_u2_00_s_gen( bcore_prsg_lcg_u2_00_s* o ){o->state = bcore_lcg00_u2( o->state );return o;} \
+  static inline bcore_prsg_lcg_u2_00_s* bcore_prsg_lcg_u2_00_s__( bcore_prsg_lcg_u2_00_s* o, u2_t state ){o->state = state;return o;}
 #define TYPEOF_bcore_prsg_lcg_u2_01_s 0xE310A77651EDDF10ull
 #define BETH_EXPAND_ITEM_bcore_prsg_lcg_u2_01_s \
   BCORE_DECLARE_OBJECT( bcore_prsg_lcg_u2_01_s ) \
@@ -1620,6 +1622,7 @@
   static inline u3_t bcore_prsg_lcg_u2_01_s_state_u3( const bcore_prsg_lcg_u2_01_s* o ); \
   static inline bcore_prsg_lcg_u2_01_s* bcore_prsg_lcg_u2_01_s_set_state_u3( bcore_prsg_lcg_u2_01_s* o, u3_t seed ); \
   static inline bcore_prsg_lcg_u2_01_s* bcore_prsg_lcg_u2_01_s_gen( bcore_prsg_lcg_u2_01_s* o ); \
+  static inline bcore_prsg_lcg_u2_01_s* bcore_prsg_lcg_u2_01_s__( bcore_prsg_lcg_u2_01_s* o, u2_t state ); \
   static inline u3_t bcore_prsg_lcg_u2_01_s_gen_u3( bcore_prsg_lcg_u2_01_s* o ){return  bcore_prsg_lcg_u2_01_s_state_u3(bcore_prsg_lcg_u2_01_s_gen(o));} \
   static inline u3_t bcore_prsg_lcg_u2_01_s_gen_bits_u3( bcore_prsg_lcg_u2_01_s* o, sz_t bits ){return  bcore_prsg_lcg_u2_01_s_state_bits_u3(bcore_prsg_lcg_u2_01_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_lcg_u2_01_s_state_f3( const bcore_prsg_lcg_u2_01_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_lcg_u2_01_s_state_u3(o) - bcore_prsg_lcg_u2_01_s_min_u3(o) ) / ( bcore_prsg_lcg_u2_01_s_max_u3(o) - bcore_prsg_lcg_u2_01_s_min_u3(o) ) );} \
@@ -1629,7 +1632,8 @@
   static inline u3_t bcore_prsg_lcg_u2_01_s_min_u3( const bcore_prsg_lcg_u2_01_s* o ){return  0;} \
   static inline u3_t bcore_prsg_lcg_u2_01_s_state_u3( const bcore_prsg_lcg_u2_01_s* o ){return  o->state;} \
   static inline bcore_prsg_lcg_u2_01_s* bcore_prsg_lcg_u2_01_s_set_state_u3( bcore_prsg_lcg_u2_01_s* o, u3_t seed ){o->state = seed ^ ( seed >> 32 );return o;} \
-  static inline bcore_prsg_lcg_u2_01_s* bcore_prsg_lcg_u2_01_s_gen( bcore_prsg_lcg_u2_01_s* o ){o->state = bcore_lcg01_u2( o->state );return o;}
+  static inline bcore_prsg_lcg_u2_01_s* bcore_prsg_lcg_u2_01_s_gen( bcore_prsg_lcg_u2_01_s* o ){o->state = bcore_lcg01_u2( o->state );return o;} \
+  static inline bcore_prsg_lcg_u2_01_s* bcore_prsg_lcg_u2_01_s__( bcore_prsg_lcg_u2_01_s* o, u2_t state ){o->state = state;return o;}
 #define TYPEOF_bcore_prsg_lcg_u2_02_s 0xDBC196764E2C002Dull
 #define BETH_EXPAND_ITEM_bcore_prsg_lcg_u2_02_s \
   BCORE_DECLARE_OBJECT( bcore_prsg_lcg_u2_02_s ) \
@@ -1648,6 +1652,7 @@
   static inline u3_t bcore_prsg_lcg_u2_02_s_state_u3( const bcore_prsg_lcg_u2_02_s* o ); \
   static inline bcore_prsg_lcg_u2_02_s* bcore_prsg_lcg_u2_02_s_set_state_u3( bcore_prsg_lcg_u2_02_s* o, u3_t seed ); \
   static inline bcore_prsg_lcg_u2_02_s* bcore_prsg_lcg_u2_02_s_gen( bcore_prsg_lcg_u2_02_s* o ); \
+  static inline bcore_prsg_lcg_u2_02_s* bcore_prsg_lcg_u2_02_s__( bcore_prsg_lcg_u2_02_s* o, u2_t state ); \
   static inline u3_t bcore_prsg_lcg_u2_02_s_gen_u3( bcore_prsg_lcg_u2_02_s* o ){return  bcore_prsg_lcg_u2_02_s_state_u3(bcore_prsg_lcg_u2_02_s_gen(o));} \
   static inline u3_t bcore_prsg_lcg_u2_02_s_gen_bits_u3( bcore_prsg_lcg_u2_02_s* o, sz_t bits ){return  bcore_prsg_lcg_u2_02_s_state_bits_u3(bcore_prsg_lcg_u2_02_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_lcg_u2_02_s_state_f3( const bcore_prsg_lcg_u2_02_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_lcg_u2_02_s_state_u3(o) - bcore_prsg_lcg_u2_02_s_min_u3(o) ) / ( bcore_prsg_lcg_u2_02_s_max_u3(o) - bcore_prsg_lcg_u2_02_s_min_u3(o) ) );} \
@@ -1657,7 +1662,8 @@
   static inline u3_t bcore_prsg_lcg_u2_02_s_min_u3( const bcore_prsg_lcg_u2_02_s* o ){return  0;} \
   static inline u3_t bcore_prsg_lcg_u2_02_s_state_u3( const bcore_prsg_lcg_u2_02_s* o ){return  o->state;} \
   static inline bcore_prsg_lcg_u2_02_s* bcore_prsg_lcg_u2_02_s_set_state_u3( bcore_prsg_lcg_u2_02_s* o, u3_t seed ){o->state = seed ^ ( seed >> 32 );return o;} \
-  static inline bcore_prsg_lcg_u2_02_s* bcore_prsg_lcg_u2_02_s_gen( bcore_prsg_lcg_u2_02_s* o ){o->state = bcore_lcg02_u2( o->state );return o;}
+  static inline bcore_prsg_lcg_u2_02_s* bcore_prsg_lcg_u2_02_s_gen( bcore_prsg_lcg_u2_02_s* o ){o->state = bcore_lcg02_u2( o->state );return o;} \
+  static inline bcore_prsg_lcg_u2_02_s* bcore_prsg_lcg_u2_02_s__( bcore_prsg_lcg_u2_02_s* o, u2_t state ){o->state = state;return o;}
 #define TYPEOF_bcore_prsg_lcg_u2_03_s 0xD3995D7649B1EC92ull
 #define BETH_EXPAND_ITEM_bcore_prsg_lcg_u2_03_s \
   BCORE_DECLARE_OBJECT( bcore_prsg_lcg_u2_03_s ) \
@@ -1676,6 +1682,7 @@
   static inline u3_t bcore_prsg_lcg_u2_03_s_state_u3( const bcore_prsg_lcg_u2_03_s* o ); \
   static inline bcore_prsg_lcg_u2_03_s* bcore_prsg_lcg_u2_03_s_set_state_u3( bcore_prsg_lcg_u2_03_s* o, u3_t seed ); \
   static inline bcore_prsg_lcg_u2_03_s* bcore_prsg_lcg_u2_03_s_gen( bcore_prsg_lcg_u2_03_s* o ); \
+  static inline bcore_prsg_lcg_u2_03_s* bcore_prsg_lcg_u2_03_s__( bcore_prsg_lcg_u2_03_s* o, u2_t state ); \
   static inline u3_t bcore_prsg_lcg_u2_03_s_gen_u3( bcore_prsg_lcg_u2_03_s* o ){return  bcore_prsg_lcg_u2_03_s_state_u3(bcore_prsg_lcg_u2_03_s_gen(o));} \
   static inline u3_t bcore_prsg_lcg_u2_03_s_gen_bits_u3( bcore_prsg_lcg_u2_03_s* o, sz_t bits ){return  bcore_prsg_lcg_u2_03_s_state_bits_u3(bcore_prsg_lcg_u2_03_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_lcg_u2_03_s_state_f3( const bcore_prsg_lcg_u2_03_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_lcg_u2_03_s_state_u3(o) - bcore_prsg_lcg_u2_03_s_min_u3(o) ) / ( bcore_prsg_lcg_u2_03_s_max_u3(o) - bcore_prsg_lcg_u2_03_s_min_u3(o) ) );} \
@@ -1685,7 +1692,8 @@
   static inline u3_t bcore_prsg_lcg_u2_03_s_min_u3( const bcore_prsg_lcg_u2_03_s* o ){return  0;} \
   static inline u3_t bcore_prsg_lcg_u2_03_s_state_u3( const bcore_prsg_lcg_u2_03_s* o ){return  o->state;} \
   static inline bcore_prsg_lcg_u2_03_s* bcore_prsg_lcg_u2_03_s_set_state_u3( bcore_prsg_lcg_u2_03_s* o, u3_t seed ){o->state = seed ^ ( seed >> 32 );return o;} \
-  static inline bcore_prsg_lcg_u2_03_s* bcore_prsg_lcg_u2_03_s_gen( bcore_prsg_lcg_u2_03_s* o ){o->state = bcore_lcg03_u2( o->state );return o;}
+  static inline bcore_prsg_lcg_u2_03_s* bcore_prsg_lcg_u2_03_s_gen( bcore_prsg_lcg_u2_03_s* o ){o->state = bcore_lcg03_u2( o->state );return o;} \
+  static inline bcore_prsg_lcg_u2_03_s* bcore_prsg_lcg_u2_03_s__( bcore_prsg_lcg_u2_03_s* o, u2_t state ){o->state = state;return o;}
 #define TYPEOF_bcore_prsg_lcg_u2_04_s 0x0E667C766A7AFEFFull
 #define BETH_EXPAND_ITEM_bcore_prsg_lcg_u2_04_s \
   BCORE_DECLARE_OBJECT( bcore_prsg_lcg_u2_04_s ) \
@@ -1704,6 +1712,7 @@
   static inline u3_t bcore_prsg_lcg_u2_04_s_state_u3( const bcore_prsg_lcg_u2_04_s* o ); \
   static inline bcore_prsg_lcg_u2_04_s* bcore_prsg_lcg_u2_04_s_set_state_u3( bcore_prsg_lcg_u2_04_s* o, u3_t seed ); \
   static inline bcore_prsg_lcg_u2_04_s* bcore_prsg_lcg_u2_04_s_gen( bcore_prsg_lcg_u2_04_s* o ); \
+  static inline bcore_prsg_lcg_u2_04_s* bcore_prsg_lcg_u2_04_s__( bcore_prsg_lcg_u2_04_s* o, u2_t state ); \
   static inline u3_t bcore_prsg_lcg_u2_04_s_gen_u3( bcore_prsg_lcg_u2_04_s* o ){return  bcore_prsg_lcg_u2_04_s_state_u3(bcore_prsg_lcg_u2_04_s_gen(o));} \
   static inline u3_t bcore_prsg_lcg_u2_04_s_gen_bits_u3( bcore_prsg_lcg_u2_04_s* o, sz_t bits ){return  bcore_prsg_lcg_u2_04_s_state_bits_u3(bcore_prsg_lcg_u2_04_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_lcg_u2_04_s_state_f3( const bcore_prsg_lcg_u2_04_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_lcg_u2_04_s_state_u3(o) - bcore_prsg_lcg_u2_04_s_min_u3(o) ) / ( bcore_prsg_lcg_u2_04_s_max_u3(o) - bcore_prsg_lcg_u2_04_s_min_u3(o) ) );} \
@@ -1713,7 +1722,8 @@
   static inline u3_t bcore_prsg_lcg_u2_04_s_min_u3( const bcore_prsg_lcg_u2_04_s* o ){return  0;} \
   static inline u3_t bcore_prsg_lcg_u2_04_s_state_u3( const bcore_prsg_lcg_u2_04_s* o ){return  o->state;} \
   static inline bcore_prsg_lcg_u2_04_s* bcore_prsg_lcg_u2_04_s_set_state_u3( bcore_prsg_lcg_u2_04_s* o, u3_t seed ){o->state = seed ^ ( seed >> 32 );return o;} \
-  static inline bcore_prsg_lcg_u2_04_s* bcore_prsg_lcg_u2_04_s_gen( bcore_prsg_lcg_u2_04_s* o ){o->state = bcore_lcg04_u2( o->state );return o;}
+  static inline bcore_prsg_lcg_u2_04_s* bcore_prsg_lcg_u2_04_s_gen( bcore_prsg_lcg_u2_04_s* o ){o->state = bcore_lcg04_u2( o->state );return o;} \
+  static inline bcore_prsg_lcg_u2_04_s* bcore_prsg_lcg_u2_04_s__( bcore_prsg_lcg_u2_04_s* o, u2_t state ){o->state = state;return o;}
 #define TYPEOF_bcore_prsg_lcg_u2_05_s 0x0718637666BAC584ull
 #define BETH_EXPAND_ITEM_bcore_prsg_lcg_u2_05_s \
   BCORE_DECLARE_OBJECT( bcore_prsg_lcg_u2_05_s ) \
@@ -1732,6 +1742,7 @@
   static inline u3_t bcore_prsg_lcg_u2_05_s_state_u3( const bcore_prsg_lcg_u2_05_s* o ); \
   static inline bcore_prsg_lcg_u2_05_s* bcore_prsg_lcg_u2_05_s_set_state_u3( bcore_prsg_lcg_u2_05_s* o, u3_t seed ); \
   static inline bcore_prsg_lcg_u2_05_s* bcore_prsg_lcg_u2_05_s_gen( bcore_prsg_lcg_u2_05_s* o ); \
+  static inline bcore_prsg_lcg_u2_05_s* bcore_prsg_lcg_u2_05_s__( bcore_prsg_lcg_u2_05_s* o, u2_t state ); \
   static inline u3_t bcore_prsg_lcg_u2_05_s_gen_u3( bcore_prsg_lcg_u2_05_s* o ){return  bcore_prsg_lcg_u2_05_s_state_u3(bcore_prsg_lcg_u2_05_s_gen(o));} \
   static inline u3_t bcore_prsg_lcg_u2_05_s_gen_bits_u3( bcore_prsg_lcg_u2_05_s* o, sz_t bits ){return  bcore_prsg_lcg_u2_05_s_state_bits_u3(bcore_prsg_lcg_u2_05_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_lcg_u2_05_s_state_f3( const bcore_prsg_lcg_u2_05_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_lcg_u2_05_s_state_u3(o) - bcore_prsg_lcg_u2_05_s_min_u3(o) ) / ( bcore_prsg_lcg_u2_05_s_max_u3(o) - bcore_prsg_lcg_u2_05_s_min_u3(o) ) );} \
@@ -1741,7 +1752,8 @@
   static inline u3_t bcore_prsg_lcg_u2_05_s_min_u3( const bcore_prsg_lcg_u2_05_s* o ){return  0;} \
   static inline u3_t bcore_prsg_lcg_u2_05_s_state_u3( const bcore_prsg_lcg_u2_05_s* o ){return  o->state;} \
   static inline bcore_prsg_lcg_u2_05_s* bcore_prsg_lcg_u2_05_s_set_state_u3( bcore_prsg_lcg_u2_05_s* o, u3_t seed ){o->state = seed ^ ( seed >> 32 );return o;} \
-  static inline bcore_prsg_lcg_u2_05_s* bcore_prsg_lcg_u2_05_s_gen( bcore_prsg_lcg_u2_05_s* o ){o->state = bcore_lcg05_u2( o->state );return o;}
+  static inline bcore_prsg_lcg_u2_05_s* bcore_prsg_lcg_u2_05_s_gen( bcore_prsg_lcg_u2_05_s* o ){o->state = bcore_lcg05_u2( o->state );return o;} \
+  static inline bcore_prsg_lcg_u2_05_s* bcore_prsg_lcg_u2_05_s__( bcore_prsg_lcg_u2_05_s* o, u2_t state ){o->state = state;return o;}
 #define TYPEOF_bcore_prsg_lcg_u3_00_s 0xE7FB4DA7051A0C0Aull
 #define BETH_EXPAND_ITEM_bcore_prsg_lcg_u3_00_s \
   BCORE_DECLARE_OBJECT( bcore_prsg_lcg_u3_00_s ) \
@@ -1760,6 +1772,7 @@
   static inline u3_t bcore_prsg_lcg_u3_00_s_state_u3( const bcore_prsg_lcg_u3_00_s* o ); \
   static inline bcore_prsg_lcg_u3_00_s* bcore_prsg_lcg_u3_00_s_set_state_u3( bcore_prsg_lcg_u3_00_s* o, u3_t seed ); \
   static inline bcore_prsg_lcg_u3_00_s* bcore_prsg_lcg_u3_00_s_gen( bcore_prsg_lcg_u3_00_s* o ); \
+  static inline bcore_prsg_lcg_u3_00_s* bcore_prsg_lcg_u3_00_s__( bcore_prsg_lcg_u3_00_s* o, u3_t state ); \
   static inline u3_t bcore_prsg_lcg_u3_00_s_gen_u3( bcore_prsg_lcg_u3_00_s* o ){return  bcore_prsg_lcg_u3_00_s_state_u3(bcore_prsg_lcg_u3_00_s_gen(o));} \
   static inline u3_t bcore_prsg_lcg_u3_00_s_gen_bits_u3( bcore_prsg_lcg_u3_00_s* o, sz_t bits ){return  bcore_prsg_lcg_u3_00_s_state_bits_u3(bcore_prsg_lcg_u3_00_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_lcg_u3_00_s_state_f3( const bcore_prsg_lcg_u3_00_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_lcg_u3_00_s_state_u3(o) - bcore_prsg_lcg_u3_00_s_min_u3(o) ) / ( bcore_prsg_lcg_u3_00_s_max_u3(o) - bcore_prsg_lcg_u3_00_s_min_u3(o) ) );} \
@@ -1769,7 +1782,8 @@
   static inline u3_t bcore_prsg_lcg_u3_00_s_min_u3( const bcore_prsg_lcg_u3_00_s* o ){return  0;} \
   static inline u3_t bcore_prsg_lcg_u3_00_s_state_u3( const bcore_prsg_lcg_u3_00_s* o ){return  o->state;} \
   static inline bcore_prsg_lcg_u3_00_s* bcore_prsg_lcg_u3_00_s_set_state_u3( bcore_prsg_lcg_u3_00_s* o, u3_t seed ){o->state = seed;return o;} \
-  static inline bcore_prsg_lcg_u3_00_s* bcore_prsg_lcg_u3_00_s_gen( bcore_prsg_lcg_u3_00_s* o ){o->state = bcore_lcg00_u3( o->state );return o;}
+  static inline bcore_prsg_lcg_u3_00_s* bcore_prsg_lcg_u3_00_s_gen( bcore_prsg_lcg_u3_00_s* o ){o->state = bcore_lcg00_u3( o->state );return o;} \
+  static inline bcore_prsg_lcg_u3_00_s* bcore_prsg_lcg_u3_00_s__( bcore_prsg_lcg_u3_00_s* o, u3_t state ){o->state = state;return o;}
 #define TYPEOF_bcore_prsg_lcg_u3_01_s 0xEF4A66A708DBF885ull
 #define BETH_EXPAND_ITEM_bcore_prsg_lcg_u3_01_s \
   BCORE_DECLARE_OBJECT( bcore_prsg_lcg_u3_01_s ) \
@@ -1788,6 +1802,7 @@
   static inline u3_t bcore_prsg_lcg_u3_01_s_state_u3( const bcore_prsg_lcg_u3_01_s* o ); \
   static inline bcore_prsg_lcg_u3_01_s* bcore_prsg_lcg_u3_01_s_set_state_u3( bcore_prsg_lcg_u3_01_s* o, u3_t seed ); \
   static inline bcore_prsg_lcg_u3_01_s* bcore_prsg_lcg_u3_01_s_gen( bcore_prsg_lcg_u3_01_s* o ); \
+  static inline bcore_prsg_lcg_u3_01_s* bcore_prsg_lcg_u3_01_s__( bcore_prsg_lcg_u3_01_s* o, u3_t state ); \
   static inline u3_t bcore_prsg_lcg_u3_01_s_gen_u3( bcore_prsg_lcg_u3_01_s* o ){return  bcore_prsg_lcg_u3_01_s_state_u3(bcore_prsg_lcg_u3_01_s_gen(o));} \
   static inline u3_t bcore_prsg_lcg_u3_01_s_gen_bits_u3( bcore_prsg_lcg_u3_01_s* o, sz_t bits ){return  bcore_prsg_lcg_u3_01_s_state_bits_u3(bcore_prsg_lcg_u3_01_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_lcg_u3_01_s_state_f3( const bcore_prsg_lcg_u3_01_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_lcg_u3_01_s_state_u3(o) - bcore_prsg_lcg_u3_01_s_min_u3(o) ) / ( bcore_prsg_lcg_u3_01_s_max_u3(o) - bcore_prsg_lcg_u3_01_s_min_u3(o) ) );} \
@@ -1797,7 +1812,8 @@
   static inline u3_t bcore_prsg_lcg_u3_01_s_min_u3( const bcore_prsg_lcg_u3_01_s* o ){return  0;} \
   static inline u3_t bcore_prsg_lcg_u3_01_s_state_u3( const bcore_prsg_lcg_u3_01_s* o ){return  o->state;} \
   static inline bcore_prsg_lcg_u3_01_s* bcore_prsg_lcg_u3_01_s_set_state_u3( bcore_prsg_lcg_u3_01_s* o, u3_t seed ){o->state = seed;return o;} \
-  static inline bcore_prsg_lcg_u3_01_s* bcore_prsg_lcg_u3_01_s_gen( bcore_prsg_lcg_u3_01_s* o ){o->state = bcore_lcg01_u3( o->state );return o;}
+  static inline bcore_prsg_lcg_u3_01_s* bcore_prsg_lcg_u3_01_s_gen( bcore_prsg_lcg_u3_01_s* o ){o->state = bcore_lcg01_u3( o->state );return o;} \
+  static inline bcore_prsg_lcg_u3_01_s* bcore_prsg_lcg_u3_01_s__( bcore_prsg_lcg_u3_01_s* o, u3_t state ){o->state = state;return o;}
 #define TYPEOF_bcore_prsg_lcg_u3_02_s 0xF77297A70D55FE88ull
 #define BETH_EXPAND_ITEM_bcore_prsg_lcg_u3_02_s \
   BCORE_DECLARE_OBJECT( bcore_prsg_lcg_u3_02_s ) \
@@ -1816,6 +1832,7 @@
   static inline u3_t bcore_prsg_lcg_u3_02_s_state_u3( const bcore_prsg_lcg_u3_02_s* o ); \
   static inline bcore_prsg_lcg_u3_02_s* bcore_prsg_lcg_u3_02_s_set_state_u3( bcore_prsg_lcg_u3_02_s* o, u3_t seed ); \
   static inline bcore_prsg_lcg_u3_02_s* bcore_prsg_lcg_u3_02_s_gen( bcore_prsg_lcg_u3_02_s* o ); \
+  static inline bcore_prsg_lcg_u3_02_s* bcore_prsg_lcg_u3_02_s__( bcore_prsg_lcg_u3_02_s* o, u3_t state ); \
   static inline u3_t bcore_prsg_lcg_u3_02_s_gen_u3( bcore_prsg_lcg_u3_02_s* o ){return  bcore_prsg_lcg_u3_02_s_state_u3(bcore_prsg_lcg_u3_02_s_gen(o));} \
   static inline u3_t bcore_prsg_lcg_u3_02_s_gen_bits_u3( bcore_prsg_lcg_u3_02_s* o, sz_t bits ){return  bcore_prsg_lcg_u3_02_s_state_bits_u3(bcore_prsg_lcg_u3_02_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_lcg_u3_02_s_state_f3( const bcore_prsg_lcg_u3_02_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_lcg_u3_02_s_state_u3(o) - bcore_prsg_lcg_u3_02_s_min_u3(o) ) / ( bcore_prsg_lcg_u3_02_s_max_u3(o) - bcore_prsg_lcg_u3_02_s_min_u3(o) ) );} \
@@ -1825,7 +1842,8 @@
   static inline u3_t bcore_prsg_lcg_u3_02_s_min_u3( const bcore_prsg_lcg_u3_02_s* o ){return  0;} \
   static inline u3_t bcore_prsg_lcg_u3_02_s_state_u3( const bcore_prsg_lcg_u3_02_s* o ){return  o->state;} \
   static inline bcore_prsg_lcg_u3_02_s* bcore_prsg_lcg_u3_02_s_set_state_u3( bcore_prsg_lcg_u3_02_s* o, u3_t seed ){o->state = seed;return o;} \
-  static inline bcore_prsg_lcg_u3_02_s* bcore_prsg_lcg_u3_02_s_gen( bcore_prsg_lcg_u3_02_s* o ){o->state = bcore_lcg02_u3( o->state );return o;}
+  static inline bcore_prsg_lcg_u3_02_s* bcore_prsg_lcg_u3_02_s_gen( bcore_prsg_lcg_u3_02_s* o ){o->state = bcore_lcg02_u3( o->state );return o;} \
+  static inline bcore_prsg_lcg_u3_02_s* bcore_prsg_lcg_u3_02_s__( bcore_prsg_lcg_u3_02_s* o, u3_t state ){o->state = state;return o;}
 #define TYPEOF_bcore_prsg_lcg_u3_03_s 0x0227B0A713FB1403ull
 #define BETH_EXPAND_ITEM_bcore_prsg_lcg_u3_03_s \
   BCORE_DECLARE_OBJECT( bcore_prsg_lcg_u3_03_s ) \
@@ -1844,6 +1862,7 @@
   static inline u3_t bcore_prsg_lcg_u3_03_s_state_u3( const bcore_prsg_lcg_u3_03_s* o ); \
   static inline bcore_prsg_lcg_u3_03_s* bcore_prsg_lcg_u3_03_s_set_state_u3( bcore_prsg_lcg_u3_03_s* o, u3_t seed ); \
   static inline bcore_prsg_lcg_u3_03_s* bcore_prsg_lcg_u3_03_s_gen( bcore_prsg_lcg_u3_03_s* o ); \
+  static inline bcore_prsg_lcg_u3_03_s* bcore_prsg_lcg_u3_03_s__( bcore_prsg_lcg_u3_03_s* o, u3_t state ); \
   static inline u3_t bcore_prsg_lcg_u3_03_s_gen_u3( bcore_prsg_lcg_u3_03_s* o ){return  bcore_prsg_lcg_u3_03_s_state_u3(bcore_prsg_lcg_u3_03_s_gen(o));} \
   static inline u3_t bcore_prsg_lcg_u3_03_s_gen_bits_u3( bcore_prsg_lcg_u3_03_s* o, sz_t bits ){return  bcore_prsg_lcg_u3_03_s_state_bits_u3(bcore_prsg_lcg_u3_03_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_lcg_u3_03_s_state_f3( const bcore_prsg_lcg_u3_03_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_lcg_u3_03_s_state_u3(o) - bcore_prsg_lcg_u3_03_s_min_u3(o) ) / ( bcore_prsg_lcg_u3_03_s_max_u3(o) - bcore_prsg_lcg_u3_03_s_min_u3(o) ) );} \
@@ -1853,7 +1872,8 @@
   static inline u3_t bcore_prsg_lcg_u3_03_s_min_u3( const bcore_prsg_lcg_u3_03_s* o ){return  0;} \
   static inline u3_t bcore_prsg_lcg_u3_03_s_state_u3( const bcore_prsg_lcg_u3_03_s* o ){return  o->state;} \
   static inline bcore_prsg_lcg_u3_03_s* bcore_prsg_lcg_u3_03_s_set_state_u3( bcore_prsg_lcg_u3_03_s* o, u3_t seed ){o->state = seed;return o;} \
-  static inline bcore_prsg_lcg_u3_03_s* bcore_prsg_lcg_u3_03_s_gen( bcore_prsg_lcg_u3_03_s* o ){o->state = bcore_lcg03_u3( o->state );return o;}
+  static inline bcore_prsg_lcg_u3_03_s* bcore_prsg_lcg_u3_03_s_gen( bcore_prsg_lcg_u3_03_s* o ){o->state = bcore_lcg03_u3( o->state );return o;} \
+  static inline bcore_prsg_lcg_u3_03_s* bcore_prsg_lcg_u3_03_s__( bcore_prsg_lcg_u3_03_s* o, u3_t state ){o->state = state;return o;}
 #define BETH_EXPAND_GROUP_bcore_prsg_lcg \
   BCORE_FORWARD_OBJECT( bcore_prsg_lcg ); \
   BCORE_FORWARD_OBJECT( bcore_prsg_lcg_u2_00_s ); \
@@ -1905,6 +1925,7 @@
   static inline u3_t bcore_prsg_xsg_u2_00_s_state_u3( const bcore_prsg_xsg_u2_00_s* o ); \
   static inline bcore_prsg_xsg_u2_00_s* bcore_prsg_xsg_u2_00_s_set_state_u3( bcore_prsg_xsg_u2_00_s* o, u3_t seed ); \
   static inline bcore_prsg_xsg_u2_00_s* bcore_prsg_xsg_u2_00_s_gen( bcore_prsg_xsg_u2_00_s* o ); \
+  static inline bcore_prsg_xsg_u2_00_s* bcore_prsg_xsg_u2_00_s__( bcore_prsg_xsg_u2_00_s* o, u2_t state ); \
   static inline u3_t bcore_prsg_xsg_u2_00_s_gen_u3( bcore_prsg_xsg_u2_00_s* o ){return  bcore_prsg_xsg_u2_00_s_state_u3(bcore_prsg_xsg_u2_00_s_gen(o));} \
   static inline u3_t bcore_prsg_xsg_u2_00_s_gen_bits_u3( bcore_prsg_xsg_u2_00_s* o, sz_t bits ){return  bcore_prsg_xsg_u2_00_s_state_bits_u3(bcore_prsg_xsg_u2_00_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_xsg_u2_00_s_state_f3( const bcore_prsg_xsg_u2_00_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_xsg_u2_00_s_state_u3(o) - bcore_prsg_xsg_u2_00_s_min_u3(o) ) / ( bcore_prsg_xsg_u2_00_s_max_u3(o) - bcore_prsg_xsg_u2_00_s_min_u3(o) ) );} \
@@ -1914,7 +1935,8 @@
   static inline u3_t bcore_prsg_xsg_u2_00_s_min_u3( const bcore_prsg_xsg_u2_00_s* o ){return  1;} \
   static inline u3_t bcore_prsg_xsg_u2_00_s_state_u3( const bcore_prsg_xsg_u2_00_s* o ){return  o->state;} \
   static inline bcore_prsg_xsg_u2_00_s* bcore_prsg_xsg_u2_00_s_set_state_u3( bcore_prsg_xsg_u2_00_s* o, u3_t seed ){o->state = u2_max( 1, seed ^ ( seed >> 32 ) );return o;} \
-  static inline bcore_prsg_xsg_u2_00_s* bcore_prsg_xsg_u2_00_s_gen( bcore_prsg_xsg_u2_00_s* o ){o->state = bcore_xsg_u2(  o->state );return o;}
+  static inline bcore_prsg_xsg_u2_00_s* bcore_prsg_xsg_u2_00_s_gen( bcore_prsg_xsg_u2_00_s* o ){o->state = bcore_xsg_u2(  o->state );return o;} \
+  static inline bcore_prsg_xsg_u2_00_s* bcore_prsg_xsg_u2_00_s__( bcore_prsg_xsg_u2_00_s* o, u2_t state ){o->state = state;return o;}
 #define TYPEOF_bcore_prsg_xsg_u2_01_s 0x5C1EA9147A30EFD4ull
 #define BETH_EXPAND_ITEM_bcore_prsg_xsg_u2_01_s \
   BCORE_DECLARE_OBJECT( bcore_prsg_xsg_u2_01_s ) \
@@ -1933,6 +1955,7 @@
   static inline u3_t bcore_prsg_xsg_u2_01_s_state_u3( const bcore_prsg_xsg_u2_01_s* o ); \
   static inline bcore_prsg_xsg_u2_01_s* bcore_prsg_xsg_u2_01_s_set_state_u3( bcore_prsg_xsg_u2_01_s* o, u3_t seed ); \
   static inline bcore_prsg_xsg_u2_01_s* bcore_prsg_xsg_u2_01_s_gen( bcore_prsg_xsg_u2_01_s* o ); \
+  static inline bcore_prsg_xsg_u2_01_s* bcore_prsg_xsg_u2_01_s__( bcore_prsg_xsg_u2_01_s* o, u2_t state ); \
   static inline u3_t bcore_prsg_xsg_u2_01_s_gen_u3( bcore_prsg_xsg_u2_01_s* o ){return  bcore_prsg_xsg_u2_01_s_state_u3(bcore_prsg_xsg_u2_01_s_gen(o));} \
   static inline u3_t bcore_prsg_xsg_u2_01_s_gen_bits_u3( bcore_prsg_xsg_u2_01_s* o, sz_t bits ){return  bcore_prsg_xsg_u2_01_s_state_bits_u3(bcore_prsg_xsg_u2_01_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_xsg_u2_01_s_state_f3( const bcore_prsg_xsg_u2_01_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_xsg_u2_01_s_state_u3(o) - bcore_prsg_xsg_u2_01_s_min_u3(o) ) / ( bcore_prsg_xsg_u2_01_s_max_u3(o) - bcore_prsg_xsg_u2_01_s_min_u3(o) ) );} \
@@ -1942,7 +1965,8 @@
   static inline u3_t bcore_prsg_xsg_u2_01_s_min_u3( const bcore_prsg_xsg_u2_01_s* o ){return  1;} \
   static inline u3_t bcore_prsg_xsg_u2_01_s_state_u3( const bcore_prsg_xsg_u2_01_s* o ){return  o->state;} \
   static inline bcore_prsg_xsg_u2_01_s* bcore_prsg_xsg_u2_01_s_set_state_u3( bcore_prsg_xsg_u2_01_s* o, u3_t seed ){o->state = u2_max( 1, seed ^ ( seed >> 32 ) );return o;} \
-  static inline bcore_prsg_xsg_u2_01_s* bcore_prsg_xsg_u2_01_s_gen( bcore_prsg_xsg_u2_01_s* o ){o->state = bcore_xsg1_u2( o->state );return o;}
+  static inline bcore_prsg_xsg_u2_01_s* bcore_prsg_xsg_u2_01_s_gen( bcore_prsg_xsg_u2_01_s* o ){o->state = bcore_xsg1_u2( o->state );return o;} \
+  static inline bcore_prsg_xsg_u2_01_s* bcore_prsg_xsg_u2_01_s__( bcore_prsg_xsg_u2_01_s* o, u2_t state ){o->state = state;return o;}
 #define TYPEOF_bcore_prsg_xsg_u2_02_s 0x54CF7814766EDA91ull
 #define BETH_EXPAND_ITEM_bcore_prsg_xsg_u2_02_s \
   BCORE_DECLARE_OBJECT( bcore_prsg_xsg_u2_02_s ) \
@@ -1961,6 +1985,7 @@
   static inline u3_t bcore_prsg_xsg_u2_02_s_state_u3( const bcore_prsg_xsg_u2_02_s* o ); \
   static inline bcore_prsg_xsg_u2_02_s* bcore_prsg_xsg_u2_02_s_set_state_u3( bcore_prsg_xsg_u2_02_s* o, u3_t seed ); \
   static inline bcore_prsg_xsg_u2_02_s* bcore_prsg_xsg_u2_02_s_gen( bcore_prsg_xsg_u2_02_s* o ); \
+  static inline bcore_prsg_xsg_u2_02_s* bcore_prsg_xsg_u2_02_s__( bcore_prsg_xsg_u2_02_s* o, u2_t state ); \
   static inline u3_t bcore_prsg_xsg_u2_02_s_gen_u3( bcore_prsg_xsg_u2_02_s* o ){return  bcore_prsg_xsg_u2_02_s_state_u3(bcore_prsg_xsg_u2_02_s_gen(o));} \
   static inline u3_t bcore_prsg_xsg_u2_02_s_gen_bits_u3( bcore_prsg_xsg_u2_02_s* o, sz_t bits ){return  bcore_prsg_xsg_u2_02_s_state_bits_u3(bcore_prsg_xsg_u2_02_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_xsg_u2_02_s_state_f3( const bcore_prsg_xsg_u2_02_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_xsg_u2_02_s_state_u3(o) - bcore_prsg_xsg_u2_02_s_min_u3(o) ) / ( bcore_prsg_xsg_u2_02_s_max_u3(o) - bcore_prsg_xsg_u2_02_s_min_u3(o) ) );} \
@@ -1970,7 +1995,8 @@
   static inline u3_t bcore_prsg_xsg_u2_02_s_min_u3( const bcore_prsg_xsg_u2_02_s* o ){return  1;} \
   static inline u3_t bcore_prsg_xsg_u2_02_s_state_u3( const bcore_prsg_xsg_u2_02_s* o ){return  o->state;} \
   static inline bcore_prsg_xsg_u2_02_s* bcore_prsg_xsg_u2_02_s_set_state_u3( bcore_prsg_xsg_u2_02_s* o, u3_t seed ){o->state = u2_max( 1, seed ^ ( seed >> 32 ) );return o;} \
-  static inline bcore_prsg_xsg_u2_02_s* bcore_prsg_xsg_u2_02_s_gen( bcore_prsg_xsg_u2_02_s* o ){o->state = bcore_xsg2_u2( o->state );return o;}
+  static inline bcore_prsg_xsg_u2_02_s* bcore_prsg_xsg_u2_02_s_gen( bcore_prsg_xsg_u2_02_s* o ){o->state = bcore_xsg2_u2( o->state );return o;} \
+  static inline bcore_prsg_xsg_u2_02_s* bcore_prsg_xsg_u2_02_s__( bcore_prsg_xsg_u2_02_s* o, u2_t state ){o->state = state;return o;}
 #define TYPEOF_bcore_prsg_xsg_u2_03_s 0x4AF43F1470833276ull
 #define BETH_EXPAND_ITEM_bcore_prsg_xsg_u2_03_s \
   BCORE_DECLARE_OBJECT( bcore_prsg_xsg_u2_03_s ) \
@@ -1989,6 +2015,7 @@
   static inline u3_t bcore_prsg_xsg_u2_03_s_state_u3( const bcore_prsg_xsg_u2_03_s* o ); \
   static inline bcore_prsg_xsg_u2_03_s* bcore_prsg_xsg_u2_03_s_set_state_u3( bcore_prsg_xsg_u2_03_s* o, u3_t seed ); \
   static inline bcore_prsg_xsg_u2_03_s* bcore_prsg_xsg_u2_03_s_gen( bcore_prsg_xsg_u2_03_s* o ); \
+  static inline bcore_prsg_xsg_u2_03_s* bcore_prsg_xsg_u2_03_s__( bcore_prsg_xsg_u2_03_s* o, u2_t state ); \
   static inline u3_t bcore_prsg_xsg_u2_03_s_gen_u3( bcore_prsg_xsg_u2_03_s* o ){return  bcore_prsg_xsg_u2_03_s_state_u3(bcore_prsg_xsg_u2_03_s_gen(o));} \
   static inline u3_t bcore_prsg_xsg_u2_03_s_gen_bits_u3( bcore_prsg_xsg_u2_03_s* o, sz_t bits ){return  bcore_prsg_xsg_u2_03_s_state_bits_u3(bcore_prsg_xsg_u2_03_s_gen(o),bits );} \
   static inline f3_t bcore_prsg_xsg_u2_03_s_state_f3( const bcore_prsg_xsg_u2_03_s* o, f3_t min, f3_t max ){return  min + ( max - min ) * ( ( f3_t )( bcore_prsg_xsg_u2_03_s_state_u3(o) - bcore_prsg_xsg_u2_03_s_min_u3(o) ) / ( bcore_prsg_xsg_u2_03_s_max_u3(o) - bcore_prsg_xsg_u2_03_s_min_u3(o) ) );} \
@@ -1998,7 +2025,8 @@
   static inline u3_t bcore_prsg_xsg_u2_03_s_min_u3( const bcore_prsg_xsg_u2_03_s* o ){return  1;} \
   static inline u3_t bcore_prsg_xsg_u2_03_s_state_u3( const bcore_prsg_xsg_u2_03_s* o ){return  o->state;} \
   static inline bcore_prsg_xsg_u2_03_s* bcore_prsg_xsg_u2_03_s_set_state_u3( bcore_prsg_xsg_u2_03_s* o, u3_t seed ){o->state = u2_max( 1, seed ^ ( seed >> 32 ) );return o;} \
-  static inline bcore_prsg_xsg_u2_03_s* bcore_prsg_xsg_u2_03_s_gen( bcore_prsg_xsg_u2_03_s* o ){o->state = bcore_xsg3_u2( o->state );return o;}
+  static inline bcore_prsg_xsg_u2_03_s* bcore_prsg_xsg_u2_03_s_gen( bcore_prsg_xsg_u2_03_s* o ){o->state = bcore_xsg3_u2( o->state );return o;} \
+  static inline bcore_prsg_xsg_u2_03_s* bcore_prsg_xsg_u2_03_s__( bcore_prsg_xsg_u2_03_s* o, u2_t state ){o->state = state;return o;}
 #define BETH_EXPAND_GROUP_bcore_prsg_xsg \
   BCORE_FORWARD_OBJECT( bcore_prsg_xsg ); \
   BCORE_FORWARD_OBJECT( bcore_prsg_xsg_u2_00_s ); \
@@ -4320,5 +4348,5 @@ vd_t bcore_xo_signal_handler( const bcore_signal_s* o );
 
 
 #endif // __bcore_xo_H
-// XOICO_BODY_SIGNATURE 0x5D8EAE6B7E8589D0
-// XOICO_FILE_SIGNATURE 0xAB2DEADEF15B5DF9
+// XOICO_BODY_SIGNATURE 0x0E07EA4AC0296FA6
+// XOICO_FILE_SIGNATURE 0xB2D497AB52A1433B
