@@ -137,8 +137,8 @@ group bmath_mf =
      *  in order to create a full rank square matrix with better control over singular
      *  value distribution.
      */
-    signature void set_random(    m@* o, bl_t hsm, bl_t pdf, sz_t rank_deficit, f3_t density, f3_t min, f3_t max, m bcore_prsg* prsg );
-    signature void set_random_u3( m@* o, bl_t hsm, bl_t pdf, sz_t rank_deficit, f3_t density, f3_t min, f3_t max, u3_t* p_rval );
+    signature o set_random(    m@* o, bl_t hsm, bl_t pdf, sz_t rank_deficit, f3_t density, f3_t min, f3_t max, m bcore_prsg* prsg );
+    signature o set_random_u3( m@* o, bl_t hsm, bl_t pdf, sz_t rank_deficit, f3_t density, f3_t min, f3_t max, m u3_t* p_rval );
 
     /** Creates a random full rank square matrix
      *  pdf: true: Creates a positive definite matrix

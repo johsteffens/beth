@@ -83,8 +83,8 @@ void BCATU(bmath_vfx_s,set_data)( bmath_vfx_s* o, const fx_t* data, sz_t size );
  *     density (range [0.0, 1.0]) specifies the rate at which the random generator
  *     creates a non-zero value.
  */
-void BCATU(bmath_vfx_s,set_random)(    bmath_vfx_s* o, fx_t density, fx_t min, fx_t max, bcore_prsg* prsg );
-void BCATU(bmath_vfx_s,set_random_u3)( bmath_vfx_s* o, fx_t density, fx_t min, fx_t max, u3_t* p_rval );
+bmath_vfx_s* BCATU(bmath_vfx_s,set_random)(    bmath_vfx_s* o, fx_t density, fx_t min, fx_t max, bcore_prsg* prsg );
+bmath_vfx_s* BCATU(bmath_vfx_s,set_random_u3)( bmath_vfx_s* o, fx_t density, fx_t min, fx_t max, u3_t* p_rval );
 
 /// swaps vectors by swapping data references (no copying of memory)
 void BCATU(bmath_vfx_s,swapr)( bmath_vfx_s* o, bmath_vfx_s* v );
@@ -114,7 +114,7 @@ f3_t BCATU(bmath_vfx_s,tss)   ( const bmath_vfx_s* o );
 fx_t BCATU(bmath_vfx_s,fdev_equ)( const bmath_vfx_s* a, const bmath_vfx_s* b );
 fx_t BCATU(bmath_vfx_s,fdev_zro)( const bmath_vfx_s* o );
 
-void BCATU(bmath_vfx_s,zro)( bmath_vfx_s* o );
+bmath_vfx_s* BCATU(bmath_vfx_s,zro)( bmath_vfx_s* o );
 void BCATU(bmath_vfx_s,neg)( const bmath_vfx_s* o, bmath_vfx_s* res );
 void BCATU(bmath_vfx_s,cpy)( const bmath_vfx_s* o, bmath_vfx_s* res );
 void BCATU(bmath_vfx_s,cat)( const bmath_vfx_s* a, const bmath_vfx_s* b,  bmath_vfx_s* r );

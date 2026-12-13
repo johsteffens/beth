@@ -238,7 +238,7 @@ void BCATU(bmath_vfx_s,set_data)( bmath_vfx_s* o, const fx_t* data, sz_t size )
 
 //----------------------------------------------------------------------------------------------------------------------
 
-void BCATU(bmath_vfx_s,set_random)( bmath_vfx_s* o, fx_t density, fx_t min, fx_t max, bcore_prsg* prsg )
+bmath_vfx_s* BCATU(bmath_vfx_s,set_random)( bmath_vfx_s* o, fx_t density, fx_t min, fx_t max, bcore_prsg* prsg )
 {
     BLM_INIT();
     if( !prsg ) prsg = ( bcore_prsg* )BLM_CREATE( bcore_prsg_lcg_u3_00_s );
@@ -254,11 +254,12 @@ void BCATU(bmath_vfx_s,set_random)( bmath_vfx_s* o, fx_t density, fx_t min, fx_t
         }
     }
     BLM_DOWN();
+    return o;
 }
 
 //----------------------------------------------------------------------------------------------------------------------
 
-void BCATU(bmath_vfx_s,set_random_u3)( bmath_vfx_s* o, fx_t density, fx_t min, fx_t max, u3_t* p_rval )
+bmath_vfx_s* BCATU(bmath_vfx_s,set_random_u3)( bmath_vfx_s* o, fx_t density, fx_t min, fx_t max, u3_t* p_rval )
 {
     BLM_INIT();
     bcore_prsg* prsg = ( bcore_prsg* )BLM_CREATE( bcore_prsg_lcg_u3_00_s );
@@ -266,6 +267,7 @@ void BCATU(bmath_vfx_s,set_random_u3)( bmath_vfx_s* o, fx_t density, fx_t min, f
     BCATU(bmath_vfx_s,set_random)( o, density, min, max, prsg );
     if( p_rval ) *p_rval = bcore_prsg_a_gen_u3( prsg );
     BLM_DOWN();
+    return o;
 }
 
 //----------------------------------------------------------------------------------------------------------------------
@@ -384,9 +386,10 @@ bmath_vfx_s* BCATU(bmath_vfx_s,create_fill)( uz_t size, fx_t val )
 
 //----------------------------------------------------------------------------------------------------------------------
 
-void BCATU(bmath_vfx_s,zro)( bmath_vfx_s* o )
+bmath_vfx_s* BCATU(bmath_vfx_s,zro)( bmath_vfx_s* o )
 {
     bcore_u_memzero( sizeof( fx_t ), o->data, o->size );
+    return o;
 }
 
 //----------------------------------------------------------------------------------------------------------------------

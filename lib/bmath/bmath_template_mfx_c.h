@@ -49,7 +49,7 @@ bmath_mfx_s* BCATU(bmath_mfx_s,set_aligned_size)( bmath_mfx_s* o, uz_t align, uz
 
 //----------------------------------------------------------------------------------------------------------------------
 
-void BCATU(bmath_mfx_s,set_random)( bmath_mfx_s* o, bl_t hsm, bl_t pdf, sz_t rank_deficit, fx_t density, fx_t min, fx_t max, bcore_prsg* prsg )
+bmath_mfx_s* BCATU(bmath_mfx_s,set_random)( bmath_mfx_s* o, bl_t hsm, bl_t pdf, sz_t rank_deficit, fx_t density, fx_t min, fx_t max, bcore_prsg* prsg )
 {
     BLM_INIT();
     if( !prsg ) prsg = ( bcore_prsg* )BLM_CREATE( bcore_prsg_lcg_u3_00_s );
@@ -142,11 +142,12 @@ void BCATU(bmath_mfx_s,set_random)( bmath_mfx_s* o, bl_t hsm, bl_t pdf, sz_t ran
         }
     }
     BLM_DOWN();
+    return o;
 }
 
 //----------------------------------------------------------------------------------------------------------------------
 
-void BCATU(bmath_mfx_s,set_random_u3)( bmath_mfx_s* o, bl_t hsm, bl_t pdf, sz_t rank_deficit, fx_t density, fx_t min, fx_t max, u3_t* p_rval )
+bmath_mfx_s* BCATU(bmath_mfx_s,set_random_u3)( bmath_mfx_s* o, bl_t hsm, bl_t pdf, sz_t rank_deficit, fx_t density, fx_t min, fx_t max, u3_t* p_rval )
 {
     BLM_INIT();
     bcore_prsg* prsg = ( bcore_prsg* )BLM_CREATE( bcore_prsg_lcg_u3_00_s );
@@ -154,6 +155,7 @@ void BCATU(bmath_mfx_s,set_random_u3)( bmath_mfx_s* o, bl_t hsm, bl_t pdf, sz_t 
     BCATU(bmath_mfx_s,set_random)( o, hsm, pdf, rank_deficit, density, min, max, prsg );
     if( p_rval ) *p_rval = bcore_prsg_a_gen_u3( prsg );
     BLM_DOWN();
+    return o;
 }
 
 //----------------------------------------------------------------------------------------------------------------------

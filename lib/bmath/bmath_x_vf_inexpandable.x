@@ -59,8 +59,8 @@ stamp bmath_vf2_s =
      *     density (range [0.0, 1.0]) specifies the rate at which the random generator
      *     creates a non-zero value.
      */
-    func void set_random(    m@* o, f2_t density, f2_t min, f2_t max, bcore_prsg* prsg );
-    func void set_random_u3( m@* o, f2_t density, f2_t min, f2_t max, u3_t* p_rval );
+    func o set_random(    m@* o, f2_t density, f2_t min, f2_t max, bcore_prsg* prsg );
+    func o set_random_u3( m@* o, f2_t density, f2_t min, f2_t max, u3_t* p_rval );
 
     /// swaps vectors by swapping data references (no copying of memory)
     func void swapr( m@* o, m@* v );
@@ -90,7 +90,7 @@ stamp bmath_vf2_s =
     func f2_t fdev_equ( @* o, @* b );
     func f2_t fdev_zro( @* o );
 
-    func void zro( m@* o );
+    func o zro( m@* o );
     func void neg(  @* o, m@* res );
     func void cpy(  @* o, m@* res );
     func void cat(  @* o, @* b,  m@* r );
@@ -193,8 +193,8 @@ stamp bmath_vf3_s =
      *     density (range [0.0, 1.0]) specifies the rate at which the random generator
      *     creates a non-zero value.
      */
-    func void set_random(    m@* o, f3_t density, f3_t min, f3_t max, bcore_prsg* prsg );
-    func void set_random_u3( m@* o, f3_t density, f3_t min, f3_t max, u3_t* p_rval );
+    func o set_random(    m@* o, f3_t density, f3_t min, f3_t max, m bcore_prsg* prsg );
+    func o set_random_u3( m@* o, f3_t density, f3_t min, f3_t max, m u3_t* p_rval );
 
     /// swaps vectors by swapping data references (no copying of memory)
     func void swapr( m@* o, m@* v );
@@ -224,7 +224,7 @@ stamp bmath_vf3_s =
     func f3_t fdev_equ( @* o, @* b );
     func f3_t fdev_zro( @* o );
 
-    func void zro( m@* o );
+    func o zro( m@* o );
     func void neg(  @* o, m@* res );
     func void cpy(  @* o, m@* res );
     func void cat(  @* o, @* b,  m@* r );

@@ -189,8 +189,8 @@ bmath_mfx_s* BCATU(bmath_mfx_s,set_size)( bmath_mfx_s* o, uz_t rows, uz_t cols )
  *  in order to create a full rank square matrix with better control over singular
  *  value distribution.
  */
-void BCATU(bmath_mfx_s,set_random)(    bmath_mfx_s* o, bl_t hsm, bl_t pdf, sz_t rank_deficit, fx_t density, fx_t min, fx_t max, bcore_prsg* prsg );
-void BCATU(bmath_mfx_s,set_random_u3)( bmath_mfx_s* o, bl_t hsm, bl_t pdf, sz_t rank_deficit, fx_t density, fx_t min, fx_t max, u3_t* p_rval );
+bmath_mfx_s* BCATU(bmath_mfx_s,set_random)(    bmath_mfx_s* o, bl_t hsm, bl_t pdf, sz_t rank_deficit, fx_t density, fx_t min, fx_t max, bcore_prsg* prsg );
+bmath_mfx_s* BCATU(bmath_mfx_s,set_random_u3)( bmath_mfx_s* o, bl_t hsm, bl_t pdf, sz_t rank_deficit, fx_t density, fx_t min, fx_t max, u3_t* p_rval );
 
 /** Creates a random full rank square matrix
  *  pdf: true: Creates a positive definite matrix
